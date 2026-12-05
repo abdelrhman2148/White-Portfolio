@@ -20,7 +20,10 @@ import {
   Layers,
   Code2,
   Hash,
-  Activity
+  Activity,
+  Store,
+  Globe,
+  Workflow
 } from 'lucide-react';
 
 // Hook for scroll reveal animation
@@ -50,7 +53,7 @@ const App = () => {
   const [theme, setTheme] = useState<Theme>('minimal'); // Default to minimal for white version
   
   // Typing effect phrases
-  const phrases = ["Automating Infrastructure.", "Optimizing Pipelines.", "Delivering Value."];
+  const phrases = ["Automating Infrastructure.", "Optimizing Pipelines.", "Websites That Stay Secure."];
   const [currentText, setCurrentText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
   const [loopNum, setLoopNum] = useState(0);
@@ -130,7 +133,7 @@ const App = () => {
             </h1>
             
             <p className="text-xl md:text-2xl max-w-2xl opacity-80 leading-relaxed font-light mb-12 animate-fade-in delay-200">
-                I build the engines that power production. Specializing in high-velocity CI/CD, bulletproof infrastructure, and automated security systems.
+                I build the systems that power production: CI/CD, secure cloud infrastructure, and automation. I also rebuild websites for small businesses and run the hosting behind them.
             </p>
             
             <div className="flex flex-wrap gap-6 animate-fade-in delay-300">
@@ -162,6 +165,151 @@ const App = () => {
             <div className="h-px bg-current flex-grow opacity-30"></div>
           </div>
           <Metrics metrics={METRICS} theme={theme} />
+        </Section>
+      </section>
+
+      {/* FOR SMALL BUSINESSES */}
+      <section id="small-businesses" className={sectionClass}>
+        <Section>
+          <div className="flex items-center gap-4 mb-8 opacity-60 font-mono text-sm tracking-widest uppercase">
+            <Store size={16} /> For Small Businesses
+            <div className="h-px bg-current flex-grow opacity-30"></div>
+          </div>
+
+          <h2 className={headingClass}>
+            A faster, safer website — and less busywork behind it.
+          </h2>
+
+          <div className="max-w-3xl mb-16 space-y-4">
+            <p className="text-xl md:text-2xl opacity-80 leading-relaxed font-light">
+              I rebuild websites for home-service companies, small law firms, and dental clinics,
+              then automate bookings, reminders, and follow-ups. Hosting, certificates, backups,
+              and monitoring stay in my hands after launch.
+            </p>
+            <p className="opacity-80 leading-relaxed text-sm md:text-base">
+              I do this work from the same place I already operate production systems:
+              AWS-certified security and architecture, sites and backends hosted on AWS,
+              and automations I have already shipped — including n8n marketing and CRM workflows,
+              an AI data-entry agent, and document processing on Amazon Bedrock.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-20">
+            {[
+              {
+                icon: Globe,
+                kicker: "SERVICE_01",
+                title: "Website rebuild",
+                body: "A clean, mobile-ready site with a working contact or booking path, HTTPS set up properly, and hosting I configure and run. Typical scope is a homepage, service or practice pages, and a form that actually reaches you.",
+                price: "From $900 / £700",
+                note: "Fixed quote after the audit. Most rebuilds land between $900–2,500 / £700–2,000, depending on pages and features.",
+              },
+              {
+                icon: Workflow,
+                kicker: "SERVICE_02",
+                title: "Automation and AI",
+                body: "Bookings, reminder emails or texts, review requests, missed-call follow-up, intake forms into your inbox or CRM, and a simple AI assistant for common questions. Scoped to one practice or trade business — not an enterprise platform.",
+                price: "From $300 / £250 per workflow",
+                note: "Priced per workflow after we agree what it should do. Larger builds, including several workflows together, are quoted as a package.",
+              },
+              {
+                icon: ShieldCheck,
+                kicker: "SERVICE_03",
+                title: "Hosting and care",
+                body: "Secure hosting on AWS, SSL, updates, backups, uptime monitoring, and small content edits. This is the work I already do for live websites and backends: EC2 and Nginx, S3 and CloudFront, Route 53, certificates, WAF, and automated backups.",
+                price: "From $49 / £40 a month",
+                note: "Monthly, cancellable. The exact plan depends on whether you only need hosting and certificates, or updates and edits as well.",
+              },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <article
+                  key={item.kicker}
+                  className={`p-8 relative overflow-hidden group transition-all duration-300 flex flex-col
+                    ${isTerminal ? 'bg-green-900/5 border border-green-900 hover:border-green-500 hover:shadow-[0_0_30px_rgba(0,255,65,0.15)]' : ''}
+                    ${isAccent ? 'bg-white shadow-lg border border-slate-100 rounded-2xl hover:shadow-xl' : ''}
+                    ${theme === 'minimal' ? 'bg-gray-50 border border-gray-200 hover:border-gray-400' : ''}
+                  `}
+                >
+                  {isTerminal && <span className="absolute top-0 right-0 w-4 h-4 border-t border-r border-green-500"></span>}
+                  <div className={`inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest mb-6 px-3 py-1 rounded border w-fit
+                    ${isAccent ? 'border-blue-200 text-blue-600 bg-blue-50' :
+                      isTerminal ? 'border-green-800 text-green-500 bg-green-900/20' :
+                      'border-gray-200 text-gray-500'}
+                  `}>
+                    <Icon size={12} /> {item.kicker}
+                  </div>
+                  <h3 className="text-2xl font-bold mb-4 leading-tight">{item.title}</h3>
+                  <p className="opacity-90 leading-relaxed text-sm md:text-base mb-6 flex-grow">{item.body}</p>
+                  <p className={`font-mono text-sm font-bold mb-2 ${isTerminal ? 'text-green-400' : isAccent ? 'text-blue-700' : 'text-black'}`}>
+                    {item.price}
+                  </p>
+                  <p className="text-xs opacity-60 leading-relaxed">{item.note}</p>
+                </article>
+              );
+            })}
+          </div>
+
+          <div className="mb-16">
+            <div className="flex items-center gap-4 mb-10 opacity-60 font-mono text-sm tracking-widest uppercase">
+              How it works
+              <div className="h-px bg-current flex-grow opacity-30"></div>
+            </div>
+            <ol className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {[
+                {
+                  step: "01",
+                  title: "Free audit and homepage mock-up",
+                  body: "I review your current site and send a short written audit plus a sketched homepage. No fee, no obligation.",
+                },
+                {
+                  step: "02",
+                  title: "A fixed-price rebuild",
+                  body: "We agree on the pages, the timeline, and one price. You get a site that works on phones, loads quickly, and does not show a browser security warning.",
+                },
+                {
+                  step: "03",
+                  title: "Automate it, then keep it running",
+                  body: "Add booking, reminders, or other workflows when you are ready. A care plan covers hosting, certificates, backups, monitoring, and small edits.",
+                },
+              ].map((item) => (
+                <li key={item.step} className="flex items-start gap-4">
+                  <span className={`font-mono text-sm font-bold flex-shrink-0 mt-1
+                    ${isTerminal ? 'text-green-500' : isAccent ? 'text-blue-600' : 'text-gray-500'}
+                  `}>
+                    {item.step}
+                  </span>
+                  <div>
+                    <h3 className="font-bold mb-2 leading-tight">{item.title}</h3>
+                    <p className="opacity-90 leading-relaxed text-sm md:text-base">{item.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div className={`p-8 md:p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-8
+            ${isTerminal ? 'bg-green-900/5 border border-green-900' : ''}
+            ${isAccent ? 'bg-white border border-slate-100 rounded-2xl shadow-sm' : ''}
+            ${theme === 'minimal' ? 'bg-gray-50 border border-gray-200' : ''}
+          `}>
+            <div className="max-w-xl">
+              <h3 className="text-2xl font-bold mb-3 leading-tight">Start with a free audit</h3>
+              <p className="opacity-80 leading-relaxed">
+                Send the URL of your current site. I will come back with the audit and a homepage sketch.
+              </p>
+            </div>
+            <a
+              href="mailto:abdelrhmanfikri182017@gmail.com?subject=Free%20website%20audit"
+              className={`inline-flex items-center justify-center gap-2 px-8 py-4 font-bold text-sm tracking-widest uppercase transition-all transform hover:-translate-y-1 whitespace-nowrap
+                ${isTerminal ? 'bg-green-500 text-black hover:bg-green-400 hover:shadow-[0_0_20px_rgba(0,255,65,0.5)]' : ''}
+                ${isAccent ? 'bg-blue-600 text-white rounded-lg shadow-lg hover:bg-blue-700 hover:shadow-blue-500/30' : ''}
+                ${theme === 'minimal' ? 'bg-black text-white hover:bg-gray-800' : ''}
+              `}
+            >
+              Request a free audit <ArrowRight size={16} />
+            </a>
+          </div>
         </Section>
       </section>
 
@@ -377,7 +525,7 @@ const App = () => {
           </div>
           <h2 className="text-4xl md:text-5xl font-bold mb-8 tracking-tight">System Ready for Scaling.</h2>
           <p className="max-w-xl mx-auto mb-12 opacity-60 text-lg">
-              I am available for full-time roles and high-impact consulting projects. Let's architect your next breakthrough.
+              Available for full-time roles, consulting, and project work with small businesses. If you need a more reliable website, a workflow taken off your plate, or a DevOps hire, let's talk.
           </p>
           <div className="flex justify-center flex-wrap gap-6 mb-16">
               <a href="mailto:abdelrhmanfikri182017@gmail.com" className={`flex items-center gap-3 px-8 py-4 rounded-lg font-bold transition-all transform hover:scale-105 ${isTerminal ? 'bg-green-600 text-black hover:bg-green-500' : 'bg-black text-white hover:bg-gray-800 shadow-xl'}`}>
