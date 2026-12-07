@@ -128,9 +128,9 @@ export const PROJECTS: Project[] = [
 ];
 
 export const SKILLS: SkillCategory[] = [
-  { category: 'Cloud & Infrastructure', skills: ['AWS', 'Terraform', 'Ansible', 'Linux (RHEL/Ubuntu)'] },
+  { category: 'Cloud & Infrastructure', skills: ['AWS', 'GCP', 'Terraform', 'Ansible', 'Linux (RHEL/Ubuntu)'] },
   { category: 'CI/CD & DevOps', skills: ['Jenkins', 'GitHub Actions', 'Docker', 'GitOps'] },
-  { category: 'Security (DevSecOps)', skills: ['Container Security', 'Access Control', 'Network Security', 'VPNs'] },
+  { category: 'Security (DevSecOps)', skills: ['Container Security', 'Access Control', 'Network Security', 'VPNs', 'Penetration Testing'] },
   { category: 'Monitoring & Logging', skills: ['Prometheus', 'Grafana', 'ELK Stack', 'Zabbix'] },
   { category: 'Programming', skills: ['Python', 'Bash', 'JavaScript', 'C/C++'] },
   { category: 'Networking', skills: ['Cisco (CCNA/DevNet)', 'Routing & Switching', 'Protocol Analysis'] },
